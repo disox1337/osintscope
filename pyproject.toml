@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osintscope"
+version = "0.1.0"
+description = "Passive OSINT toolkit: domain recon, e-mail security, document metadata and typosquatting."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Mathis Sireul" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["osint", "recon", "security", "dns", "phishing", "typosquatting"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Internet :: Name Service (DNS)",
+  "Environment :: Console",
+]
+
+[project.scripts]
+osintscope = "osintscope.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
